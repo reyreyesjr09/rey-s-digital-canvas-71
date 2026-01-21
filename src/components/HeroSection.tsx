@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowDown, Github, Linkedin, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import profilePhoto from '@/assets/profile-photo.jpg';
 
 const HeroSection = () => {
   const scrollToSection = (href: string) => {
@@ -168,11 +169,13 @@ const HeroSection = () => {
               {/* Inner ring */}
               <div className="absolute inset-4 rounded-full border border-primary/50" />
               
-              {/* Image placeholder */}
-              <div className="absolute inset-8 rounded-full bg-gradient-to-br from-navy-light to-secondary flex items-center justify-center overflow-hidden">
-                <span className="font-display text-6xl md:text-7xl font-bold text-primary/50">
-                  RR
-                </span>
+              {/* Profile photo */}
+              <div className="absolute inset-8 rounded-full overflow-hidden bg-gradient-to-br from-navy-light to-secondary">
+                <img 
+                  src={profilePhoto} 
+                  alt="Reynaldo Jr - AI Automation Specialist & Full-Stack Developer"
+                  className="w-full h-full object-cover object-top mix-blend-luminosity hover:mix-blend-normal transition-all duration-500"
+                />
               </div>
             </div>
           </motion.div>
