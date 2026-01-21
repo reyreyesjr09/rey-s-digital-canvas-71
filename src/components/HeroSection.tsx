@@ -174,7 +174,7 @@ const HeroSection = () => {
                 <img 
                   src={profilePhoto} 
                   alt="Reynaldo Jr - AI Automation Specialist & Full-Stack Developer"
-                  className="w-full h-full object-cover object-top mix-blend-luminosity hover:mix-blend-normal transition-all duration-500"
+                  className="w-full h-full object-cover object-top"
                 />
               </div>
             </div>
