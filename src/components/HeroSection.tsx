@@ -71,7 +71,7 @@ const HeroSection = () => {
               transition={{ delay: 0.3 }}
               className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-foreground mb-4"
             >
-              Rey Reyes
+              <span className="text-primary">Rey</span> Reyes
             </motion.h1>
             
             <motion.h2
