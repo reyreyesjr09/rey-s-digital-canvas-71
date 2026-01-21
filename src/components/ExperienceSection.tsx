@@ -3,17 +3,6 @@ import { Briefcase, Calendar } from 'lucide-react';
 
 const experiences = [
   {
-    title: 'Virtual Assistant & Lead Generation Specialist',
-    company: 'Various Clients (Freelance/Remote)',
-    period: 'August 2015 – Present',
-    responsibilities: [
-      'Delivered comprehensive virtual assistance including email management, appointment booking, and social media campaigns',
-      'Specialized in credit repair management (2017–2022): Full credit report assessments, dispute letters, and professional consultations',
-      'Generated and qualified leads through cold/warm calling and outbound campaigns',
-      'Streamlined administrative tasks using Podio, Trello, Asana, and Google Apps',
-    ],
-  },
-  {
     title: 'AI Automation Projects',
     company: 'Technical Virtual Assistants PH',
     period: '2025 – 2026',
@@ -23,6 +12,17 @@ const experiences = [
       'Designed Make.com scenarios including error handling, looping, and app integrations',
       'Developed GoHighLevel CRM funnels with automated email sequences and pipeline management',
       'Engineered custom AI prompts for data processing and customer query handling',
+    ],
+  },
+  {
+    title: 'Virtual Assistant & Lead Generation Specialist',
+    company: 'Various Clients (Freelance/Remote)',
+    period: 'August 2015 – Present',
+    responsibilities: [
+      'Delivered comprehensive virtual assistance including email management, appointment booking, and social media campaigns',
+      'Specialized in credit repair management (2017–2022): Full credit report assessments, dispute letters, and professional consultations',
+      'Generated and qualified leads through cold/warm calling and outbound campaigns',
+      'Streamlined administrative tasks using Podio, Trello, Asana, and Google Apps',
     ],
   },
   {
