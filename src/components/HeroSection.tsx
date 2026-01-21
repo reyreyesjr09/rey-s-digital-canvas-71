@@ -71,27 +71,30 @@ const HeroSection = () => {
               transition={{ delay: 0.3 }}
               className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-foreground mb-4"
             >
-              Reynaldo Jr
+              Rey Reyes
             </motion.h1>
             
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-muted-foreground mb-6"
+              className="font-display text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-muted-foreground mb-6 leading-tight"
             >
-              I Build Modern Web Experiences
+              I build smart AI automations that take care of repetitive work—so businesses can focus on what really matters.
             </motion.h2>
             
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 }}
-              className="text-muted-foreground text-lg max-w-xl mx-auto lg:mx-0 mb-8"
+              className="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto lg:mx-0 mb-8"
             >
-              AI Automation Specialist & Full-Stack Developer with 9+ years of experience 
-              creating efficient workflows, custom web solutions, and innovative automations 
-              that save time and drive results.
+              Professional with 9+ years of experience in customer service, sales, lead generation, 
+              appointment setting, cold/warm calling, and credit repair. Recently certified in no-code 
+              AI automation platforms (n8n, Zapier, Make.com, GoHighLevel CRM, prompt engineering, and WordPress). 
+              Proven ability to streamline processes, optimize data workflows, and quickly master new tools. 
+              Seeking to apply strong problem-solving and communication skills to build high-impact automations 
+              that save time and drive measurable results.
             </motion.p>
 
             <motion.div
