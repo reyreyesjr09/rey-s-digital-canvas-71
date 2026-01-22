@@ -5,7 +5,7 @@ const experiences = [
   {
     title: 'AI Automation Projects',
     company: 'Technical Virtual Assistants PH',
-    period: '2025 – Present',
+    period: 'December 2025 – Present',
     responsibilities: [
       'Built multi-step n8n workflows automating lead capture → data filtering → CRM sync with API connections',
       'Created Zapier automations with formatters, delays, paths, and webhooks for form processing',
