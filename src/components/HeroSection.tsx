@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowDown, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowDown, Linkedin, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import profilePhoto from '@/assets/profile-photo.png';
 
@@ -135,15 +135,6 @@ const HeroSection = () => {
                 aria-label="LinkedIn"
               >
                 <Linkedin size={20} />
-              </a>
-              <a
-                href="https://github.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-full border border-border text-muted-foreground hover:text-primary hover:border-primary transition-all"
-                aria-label="GitHub"
-              >
-                <Github size={20} />
               </a>
               <a
                 href="mailto:reyreyesjr09@gmail.com"
