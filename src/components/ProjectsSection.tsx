@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Eye, Folder } from 'lucide-react';
 import ProjectGallery from './ProjectGallery';
+import n8nAppointment1 from '@/assets/n8n-appointment-setter-1.jpg';
+import n8nAppointment2 from '@/assets/n8n-appointment-setter-2.png';
 
 interface Project {
   title: string;
@@ -12,13 +14,12 @@ interface Project {
 
 const projects: Project[] = [
   {
-    title: 'AI Lead Automation System',
-    description: 'Multi-step n8n workflow automating lead capture, data filtering, and CRM synchronization with advanced API connections and real-time notifications.',
-    tags: ['n8n', 'API Integration', 'CRM'],
+    title: 'AI Appointment Setter Receptionist',
+    description: 'Automated AI receptionist that handles appointment booking, rescheduling, and cancellations 24/7—saving up to 80% on staffing costs while delivering seamless, instant customer service.',
+    tags: ['n8n', 'AI Automation', 'Appointment Booking'],
     thumbnails: [
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=450&fit=crop',
-      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=450&fit=crop',
-      'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&h=450&fit=crop',
+      n8nAppointment1,
+      n8nAppointment2,
     ],
   },
   {
