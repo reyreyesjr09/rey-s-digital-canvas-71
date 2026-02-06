@@ -4,6 +4,7 @@ import { Eye, Folder } from 'lucide-react';
 import ProjectGallery from './ProjectGallery';
 import n8nAppointment1 from '@/assets/n8n-appointment-setter-1.jpg';
 import n8nAppointment2 from '@/assets/n8n-appointment-setter-2.png';
+import zapierAsana1 from '@/assets/zapier-asana-automation-1.png';
 
 interface Project {
   title: string;
@@ -23,12 +24,11 @@ const projects: Project[] = [
     ],
   },
   {
-    title: 'GoHighLevel CRM Funnel',
-    description: 'Complete CRM setup with automated email sequences, appointment booking, and pipeline management for a real estate client with 300% increase in lead conversion.',
-    tags: ['GoHighLevel', 'Email Marketing', 'Automation'],
+    title: 'Zapier Expert: 5 Advanced Asana CRM Automations',
+    description: 'Built 5 sophisticated Zapier automations integrating Asana with Google Drive and Gmail—automating lead folder creation, smart follow-ups, welcome emails, and recommendations to eliminate manual busywork and boost client response rates.',
+    tags: ['Zapier', 'Asana', 'Gmail', 'Google Drive'],
     thumbnails: [
-      'https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=800&h=450&fit=crop',
-      'https://images.unsplash.com/photo-1552581234-26160f608093?w=800&h=450&fit=crop',
+      zapierAsana1,
     ],
   },
   {
