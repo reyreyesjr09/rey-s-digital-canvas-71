@@ -5,6 +5,7 @@ import ProjectGallery from './ProjectGallery';
 import n8nAppointment1 from '@/assets/n8n-appointment-setter-1.jpg';
 import n8nAppointment2 from '@/assets/n8n-appointment-setter-2.png';
 import zapierAsana1 from '@/assets/zapier-asana-automation-1.png';
+import makeXeroAsana from '@/assets/make-xero-asana-automation.png';
 
 interface Project {
   title: string;
@@ -32,13 +33,11 @@ const projects: Project[] = [
     ],
   },
   {
-    title: 'Zapier Form Processor',
-    description: 'Advanced Zapier automation with formatters, delays, paths, and webhooks for seamless form processing, lead scoring, and multi-channel notifications.',
-    tags: ['Zapier', 'Webhooks', 'Forms'],
+    title: 'Make Automation: Sync Xero Transactions to Asana',
+    description: 'Seamless Make.com automation that syncs Xero transactions to Asana and exports to CSV in minutes—eliminating manual data entry, reducing errors, and giving your finance team real-time visibility across platforms.',
+    tags: ['Make.com', 'Xero', 'Asana', 'Google Sheets'],
     thumbnails: [
-      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=450&fit=crop',
-      'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=450&fit=crop',
-      'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&h=450&fit=crop',
+      makeXeroAsana,
     ],
   },
   {
