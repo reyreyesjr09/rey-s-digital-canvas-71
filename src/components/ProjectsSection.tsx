@@ -15,7 +15,7 @@ interface Project {
 
 const projects: Project[] = [
   {
-    title: 'AI Appointment Setter Receptionist',
+    title: 'n8n AI Appointment Setter Receptionist',
     description: 'Automated AI receptionist that handles appointment booking, rescheduling, and cancellations 24/7—saving up to 80% on staffing costs while delivering seamless, instant customer service.',
     tags: ['n8n', 'AI Automation', 'Appointment Booking'],
     thumbnails: [
