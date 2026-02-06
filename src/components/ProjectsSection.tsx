@@ -40,33 +40,6 @@ const projects: Project[] = [
       makeXeroAsana,
     ],
   },
-  {
-    title: 'WordPress Business Site',
-    description: 'Modern, responsive business website built with WordPress and Elementor, optimized for speed and SEO with custom integrations and lead capture forms.',
-    tags: ['WordPress', 'Elementor', 'SEO'],
-    thumbnails: [
-      'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&h=450&fit=crop',
-      'https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=800&h=450&fit=crop',
-    ],
-  },
-  {
-    title: 'Make.com Error Handler',
-    description: 'Robust Make.com scenarios with error handling, looping, and multi-app integrations for data processing across 15+ connected platforms.',
-    tags: ['Make.com', 'Error Handling', 'Integration'],
-    thumbnails: [
-      'https://images.unsplash.com/photo-1518186285589-2f7649de83e0?w=800&h=450&fit=crop',
-    ],
-  },
-  {
-    title: 'AI Prompt Engineering Suite',
-    description: 'Custom AI prompts engineered for data processing, customer query handling, and automated response generation with 95% accuracy rate.',
-    tags: ['AI', 'Prompt Engineering', 'NLP'],
-    thumbnails: [
-      'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=450&fit=crop',
-      'https://images.unsplash.com/photo-1675271591211-126ad94e495d?w=800&h=450&fit=crop',
-      'https://images.unsplash.com/photo-1676277791608-ac54525aa94d?w=800&h=450&fit=crop',
-    ],
-  },
 ];
 
 const containerVariants = {
