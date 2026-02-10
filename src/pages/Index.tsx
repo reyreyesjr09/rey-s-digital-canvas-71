@@ -4,7 +4,7 @@ import HeroSection from '@/components/HeroSection';
 import ServicesSection from '@/components/ServicesSection';
 import ExperienceSection from '@/components/ExperienceSection';
 import ProjectsSection from '@/components/ProjectsSection';
-import TestimonialsSection from '@/components/TestimonialsSection';
+
 import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
 
@@ -32,7 +32,7 @@ const Index = () => {
           <ServicesSection />
           <ExperienceSection />
           <ProjectsSection />
-          <TestimonialsSection />
+          
           <ContactSection />
         </main>
         <Footer />
