@@ -47,7 +47,7 @@ const Navbar = () => {
           {/* Logo */}
           <button
             onClick={() => scrollToSection('#home')}
-            className="font-display text-xl md:text-2xl font-bold text-foreground hover:text-primary transition-colors"
+            className="hidden md:block font-display text-xl md:text-2xl font-bold text-foreground hover:text-primary transition-colors"
           >
             Rey Reyes Jr
           </button>
