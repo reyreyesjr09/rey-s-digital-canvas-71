@@ -48,7 +48,7 @@ const HeroSection = () => {
       </div>
 
       <div className="container-custom relative z-10">
-        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16 px-6 sm:px-0">
           {/* Text Content */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -87,7 +87,7 @@ const HeroSection = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 }}
-              className="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto lg:mx-0 mb-8"
+              className="text-muted-foreground text-sm sm:text-base md:text-lg max-w-2xl mx-auto lg:mx-0 mb-8"
             >
               Professional with 9+ years of experience in customer service, sales, lead generation, 
               appointment setting, cold/warm calling, and credit repair. Recently certified in no-code 
@@ -101,7 +101,7 @@ const HeroSection = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 }}
-              className="flex flex-wrap gap-4 justify-center lg:justify-start mb-8"
+              className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center lg:justify-start mb-8"
             >
               <Button
                 onClick={() => scrollToSection('#projects')}
