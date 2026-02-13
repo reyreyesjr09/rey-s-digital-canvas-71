@@ -89,12 +89,9 @@ const HeroSection = () => {
               transition={{ delay: 0.5 }}
               className="text-muted-foreground text-sm sm:text-base md:text-lg max-w-2xl mx-auto lg:mx-0 mb-8"
             >
-              Professional with 9+ years of experience in customer service, sales, lead generation, 
-              appointment setting, cold/warm calling, and credit repair. Recently certified in no-code 
-              AI automation platforms (n8n, Zapier, Make.com, GoHighLevel CRM, prompt engineering, and WordPress). 
-              Proven ability to streamline processes, optimize data workflows, and quickly master new tools. 
-              Seeking to apply strong problem-solving and communication skills to build high-impact automations 
-              that save time and drive measurable results.
+              I turn repetitive tasks into automated profit. With 9+ years in sales and operations, 
+              I combine real-world business logic with advanced tools like Zapier, Make, and n8n to build 
+              workflows that save you time and money.
             </motion.p>
 
             <motion.div
