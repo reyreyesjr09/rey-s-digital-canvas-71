@@ -89,7 +89,7 @@ const HeroSection = () => {
               transition={{ delay: 0.5 }}
               className="text-muted-foreground text-sm sm:text-base md:text-lg max-w-2xl mx-auto lg:mx-0 mb-8"
             >
-              I turn repetitive tasks into automated profit. With 9+ years in sales and operations, 
+              I turn repetitive tasks into automated profit. With 15+ years in sales and operations, 
               I combine real-world business logic with advanced tools like Zapier, Make, and n8n to build 
               workflows that save you time and money.
             </motion.p>

@@ -15,7 +15,7 @@ const Index = () => {
         <title>Rey Reyes Jr | AI Automation Specialist & Full-Stack Developer</title>
         <meta 
           name="description" 
-          content="Professional portfolio of Reynaldo Jr - AI Automation Specialist & Full-Stack Developer with 9+ years of experience in automation, web development, and CRM implementation." 
+          content="Professional portfolio of Reynaldo Jr - AI Automation Specialist & Full-Stack Developer with 15+ years of experience in automation, web development, and CRM implementation." 
         />
         <meta name="keywords" content="AI automation, full-stack developer, n8n, Zapier, Make.com, GoHighLevel, virtual assistant, web development" />
         <meta property="og:title" content="Rey Reyes Jr | AI Automation Specialist" />
