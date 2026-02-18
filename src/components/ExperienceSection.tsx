@@ -17,7 +17,7 @@ const experiences = [
   {
     title: 'Virtual Assistant & Lead Generation Specialist',
     company: 'Various Clients (Freelance/Remote)',
-    period: 'August 2015 – Present',
+    period: 'August 2015 – December 2025 (Present)',
     responsibilities: [
       'Delivered comprehensive virtual assistance including email management, appointment booking, and social media campaigns',
       'Specialized in credit repair management (2017–2022): Full credit report assessments, dispute letters, and professional consultations',
