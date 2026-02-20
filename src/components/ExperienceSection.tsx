@@ -61,7 +61,7 @@ const ExperienceSection = () => {
             Professional <span className="text-gradient">Experience</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-            17+ years of delivering results across customer service, sales, and technical support.
+            15+ years of delivering results across customer service, sales, and technical support.
           </p>
         </motion.div>
 
