@@ -10,6 +10,7 @@ export const profile = {
     'Rey Reyes Jr, AI automation and operations manager. Newo-certified AI voice agents, n8n, Zapier, Make and GoHighLevel workflows. 15+ years experience.',
   linkedin: 'https://www.linkedin.com/in/reynaldo-reyes-745a7a14a/',
   github: 'https://github.com/reyreyesjr09',
+  resumeUrl: 'https://drive.google.com/file/d/1MQfz-P93DuE24-pH6N1qYyWrfZmCG8nX/view?usp=sharing',
   email: 'reyreyesjr09@gmail.com',
   heroParagraph:
     'I turn repetitive tasks into automated profit. With 15+ years in customer service, sales and operations, I now design and run AI voice agents and workflow automations with Newo, n8n, Zapier, Make and GoHighLevel.',
