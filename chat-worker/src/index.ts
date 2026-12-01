@@ -102,9 +102,12 @@ export default {
     if (!messages) return json({ error: 'bad_request' }, 400, origin);
 
     // Defensive: strip any whitespace or quotes accidentally pasted around the secret.
-    const apiKey = (env.GEMINI_API_KEY || '').trim().replace(/^["']|["']$/g, '');
+    const rawKey = env.GEMINI_API_KEY || '';
+    const apiKey = rawKey.match(/AIza[0-9A-Za-z_-]{30,}/)?.[0] ?? rawKey.trim().replace(/^["']|["']$/g, '');
 
-    const upstream = await fetch(
+    let upstream: Response;
+    try {
+      upstream = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
       {
         method: 'POST',
@@ -119,6 +122,19 @@ export default {
         }),
       },
     );
+    } catch (err) {
+      console.error('Gemini fetch threw', String(err));
+      return json(
+        {
+          error: 'upstream',
+          message: 'The assistant is unavailable right now. Please use the contact form.',
+          upstream_reason: `fetch threw: ${String(err).slice(0, 160)}`, // TEMPORARY diagnostic
+          key_shape: `${apiKey.slice(0, 4)}... length ${apiKey.length}, raw length ${rawKey.length}, lines ${rawKey.split('\n').length}`,
+        },
+        502,
+        origin,
+      );
+    }
 
     if (upstream.status === 429) {
       return json({ error: 'busy', message: 'The assistant is busy right now. Please try again later or use the contact form.' }, 503, origin);
