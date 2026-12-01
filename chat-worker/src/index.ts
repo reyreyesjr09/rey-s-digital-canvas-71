@@ -122,8 +122,8 @@ export default {
     }
     if (!upstream.ok) {
       // Log Google's error (never the key) so problems can be diagnosed with `wrangler tail`.
-      const errText = (await upstream.text()).slice(0, 400);
-      console.error('Gemini error', upstream.status, errText);
+      const errText = await upstream.text();
+      console.error('Gemini error', upstream.status, errText.slice(0, 400));
       let reason = '';
       try {
         const e = JSON.parse(errText) as { error?: { status?: string; message?: string } };
