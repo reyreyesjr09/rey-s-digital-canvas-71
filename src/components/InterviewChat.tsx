@@ -200,10 +200,10 @@ const InterviewChat = () => {
           onClick={scrollToChat}
           aria-label="Ask Rey's AI assistant"
           style={{ bottom: 'calc(1.25rem + env(safe-area-inset-bottom))' }}
-          className="fixed right-4 sm:right-6 z-40 flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground h-12 w-12 sm:h-auto sm:w-auto sm:px-4 sm:py-3 text-sm font-medium shadow-lg hover:bg-primary/90 transition-colors"
+          className="fixed left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-6 z-40 flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground h-12 px-6 sm:h-auto sm:px-4 sm:py-3 text-sm font-medium shadow-lg hover:bg-primary/90 transition-colors"
         >
-          <MessageCircle className="w-5 h-5 sm:w-4 sm:h-4" />
-          <span className="hidden sm:inline">Ask my AI</span>
+          <MessageCircle className="w-4 h-4" />
+          <span>Ask my AI</span>
         </button>
       )}
     </>
