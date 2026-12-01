@@ -6,6 +6,8 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 
+const WEB3FORMS_ACCESS_KEY = 'ec4f42ec-6495-42d8-a33a-3f9babf65b2f';
+
 const ContactSection = () => {
   const [formData, setFormData] = useState({
     name: '',
@@ -15,20 +17,49 @@ const ContactSection = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    // Spam trap: real visitors never see or fill this hidden field.
+    const trap = new FormData(e.currentTarget).get('botcheck');
+    if (trap) return;
+
     setIsSubmitting(true);
 
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          // Web3Forms access keys are public by design; they can only send mail to Rey's address.
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `New message from ${formData.name} via reyesintegrations.com`,
+          from_name: 'Portfolio contact form',
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+        }),
+      });
+      const result = await response.json();
 
-    toast({
-      title: "Message sent!",
-      description: "Thank you for reaching out. I'll get back to you soon.",
-    });
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'Send failed');
+      }
 
-    setFormData({ name: '', email: '', message: '' });
-    setIsSubmitting(false);
+      toast({
+        title: "Message sent!",
+        description: "Thank you for reaching out. I'll get back to you soon.",
+      });
+      setFormData({ name: '', email: '', message: '' });
+    } catch {
+      toast({
+        title: "Message not sent",
+        description: "Something went wrong. Please email reyreyesjr09@gmail.com directly.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (
@@ -151,6 +182,14 @@ const ContactSection = () => {
             style={{ boxShadow: 'var(--shadow-card)' }}
           >
             <div className="space-y-6">
+              <input
+                type="checkbox"
+                name="botcheck"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
               <div>
                 <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
                   Name
