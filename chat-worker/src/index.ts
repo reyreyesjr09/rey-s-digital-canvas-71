@@ -121,7 +121,26 @@ export default {
       return json({ error: 'busy', message: 'The assistant is busy right now. Please try again later or use the contact form.' }, 503, origin);
     }
     if (!upstream.ok) {
-      return json({ error: 'upstream', message: 'The assistant is unavailable right now. Please use the contact form.' }, 502, origin);
+      // Log Google's error (never the key) so problems can be diagnosed with `wrangler tail`.
+      const errText = (await upstream.text()).slice(0, 400);
+      console.error('Gemini error', upstream.status, errText);
+      let reason = '';
+      try {
+        const e = JSON.parse(errText) as { error?: { status?: string; message?: string } };
+        reason = `${e.error?.status ?? ''}: ${(e.error?.message ?? '').slice(0, 140)}`;
+      } catch {
+        /* not JSON */
+      }
+      return json(
+        {
+          error: 'upstream',
+          message: 'The assistant is unavailable right now. Please use the contact form.',
+          upstream_status: upstream.status,
+          upstream_reason: reason, // TEMPORARY diagnostic; remove once the chat works
+        },
+        502,
+        origin,
+      );
     }
 
     const data = (await upstream.json()) as {
