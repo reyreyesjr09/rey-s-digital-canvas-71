@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import { Bot, Send, MessageCircle } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Bot, Download, Send, MessageCircle } from 'lucide-react';
+import { profile } from '@/data/resume';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
@@ -29,6 +30,15 @@ const InterviewChat = () => {
   const [loading, setLoading] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const [chatVisible, setChatVisible] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Phones: show the resume pill next to Ask my AI once the visitor starts scrolling.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 120);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // Hide the floating button while the chat itself is on screen.
   useEffect(() => {
@@ -195,16 +205,39 @@ const InterviewChat = () => {
       </section>
 
       {!chatVisible && (
-        <button
-          type="button"
-          onClick={scrollToChat}
-          aria-label="Ask Rey's AI assistant"
+        <div
           style={{ bottom: 'calc(1.25rem + env(safe-area-inset-bottom))' }}
-          className="fixed left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-6 z-40 flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground h-12 px-6 sm:h-auto sm:px-4 sm:py-3 text-sm font-medium shadow-lg hover:bg-primary/90 transition-colors"
+          className="pointer-events-none fixed inset-x-0 z-40 flex items-center justify-center gap-2 px-4 sm:inset-x-auto sm:right-6 sm:px-0"
         >
-          <MessageCircle className="w-4 h-4" />
-          <span>Ask my AI</span>
-        </button>
+          <button
+            type="button"
+            onClick={scrollToChat}
+            aria-label="Ask Rey's AI assistant"
+            className="pointer-events-auto flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground shadow-lg transition-colors hover:bg-primary/90 sm:h-auto sm:px-4 sm:py-3"
+          >
+            <MessageCircle className="h-4 w-4" />
+            <span>Ask my AI</span>
+          </button>
+          <AnimatePresence>
+            {scrolled && (
+              <motion.a
+                key="resume-pill"
+                href={profile.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Download my resume"
+                initial={{ opacity: 0, x: -12, scale: 0.9 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                exit={{ opacity: 0, x: -12, scale: 0.9 }}
+                transition={{ duration: 0.25 }}
+                className="pointer-events-auto flex h-12 items-center justify-center gap-2 rounded-full border border-primary bg-background/90 px-5 text-sm font-medium text-primary shadow-lg backdrop-blur-md transition-colors hover:bg-primary/10 sm:hidden"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                <span>My Resume</span>
+              </motion.a>
+            )}
+          </AnimatePresence>
+        </div>
       )}
     </>
   );
