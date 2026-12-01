@@ -129,7 +129,7 @@ export default {
         const e = JSON.parse(errText) as { error?: { status?: string; message?: string } };
         reason = `${e.error?.status ?? ''}: ${(e.error?.message ?? '').slice(0, 140)}`;
       } catch {
-        /* not JSON */
+        reason = `non-JSON (${upstream.headers.get('content-type') ?? 'no content-type'}): ${errText.replace(/\s+/g, ' ').slice(0, 220)}`;
       }
       return json(
         {
