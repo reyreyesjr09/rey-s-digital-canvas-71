@@ -19,7 +19,7 @@ const Footer = () => {
 
           {/* Copyright */}
           <p className="text-muted-foreground text-sm order-3 md:order-2">
-            © 2026 Reynaldo Jr. All rights reserved.
+            © 2026 Rey Reyes Jr. All rights reserved.
           </p>
 
           {/* Social Links */}

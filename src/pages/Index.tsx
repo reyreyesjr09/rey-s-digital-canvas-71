@@ -3,7 +3,9 @@ import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
 import ServicesSection from '@/components/ServicesSection';
 import ExperienceSection from '@/components/ExperienceSection';
+import SkillsSection from '@/components/SkillsSection';
 import ProjectsSection from '@/components/ProjectsSection';
+import { profile } from '@/data/resume';
 
 import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
@@ -12,17 +14,14 @@ const Index = () => {
   return (
     <>
       <Helmet>
-        <title>Rey Reyes Jr | AI Automation Specialist & Full-Stack Developer</title>
-        <meta 
-          name="description" 
-          content="Professional portfolio of Reynaldo Jr - AI Automation Specialist & Full-Stack Developer with 15+ years of experience in automation, web development, and CRM implementation." 
-        />
-        <meta name="keywords" content="AI automation, full-stack developer, n8n, Zapier, Make.com, GoHighLevel, virtual assistant, web development" />
-        <meta property="og:title" content="Rey Reyes Jr | AI Automation Specialist" />
-        <meta property="og:description" content="Building modern web experiences and AI-powered automations that save time and drive results." />
+        <title>{profile.title}</title>
+        <meta name="description" content={profile.description} />
+        <meta name="keywords" content="AI automation, AI voice agents, Newo, n8n, Zapier, Make.com, GoHighLevel, operations manager, web development" />
+        <meta property="og:title" content={profile.title} />
+        <meta property="og:description" content={profile.description} />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
-        <link rel="canonical" href="https://reyreyes.dev" />
+        <link rel="canonical" href="https://reyesintegrations.com/" />
       </Helmet>
 
       <div className="min-h-screen bg-background">
@@ -31,6 +30,7 @@ const Index = () => {
           <HeroSection />
           <ServicesSection />
           <ExperienceSection />
+          <SkillsSection />
           <ProjectsSection />
           
           <ContactSection />

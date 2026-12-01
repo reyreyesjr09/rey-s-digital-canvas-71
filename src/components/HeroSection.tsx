@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { ArrowDown, Linkedin, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import profilePhoto from '@/assets/profile-photo.png';
+import { profile } from '@/data/resume';
 
 const HeroSection = () => {
   const scrollToSection = (href: string) => {
@@ -78,7 +79,7 @@ const HeroSection = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="font-display text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-muted-foreground mb-6 leading-tight"
+              className="font-display text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-foreground/85 mb-6 leading-tight"
             >
               I build smart AI automations that take care of repetitive work—so businesses can focus on what really matters.
             </motion.h2>
@@ -89,9 +90,7 @@ const HeroSection = () => {
               transition={{ delay: 0.5 }}
               className="text-muted-foreground text-sm sm:text-base md:text-lg max-w-2xl mx-auto lg:mx-0 mb-8"
             >
-              I turn repetitive tasks into automated profit. With 15+ years in sales and operations, 
-              I combine real-world business logic with advanced tools like Zapier, Make, and n8n to build 
-              workflows that save you time and money.
+              {profile.heroParagraph}
             </motion.p>
 
             <motion.div
@@ -125,7 +124,7 @@ const HeroSection = () => {
               className="flex gap-4 justify-center lg:justify-start"
             >
               <a
-                href="https://www.linkedin.com/in/reynaldo-reyes-745a7a14a/"
+                href={profile.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 rounded-full border border-border text-muted-foreground hover:text-primary hover:border-primary transition-all"
@@ -164,7 +163,7 @@ const HeroSection = () => {
               <div className="absolute inset-8 rounded-full overflow-hidden bg-gradient-to-br from-navy-light to-secondary">
                 <img 
                   src={profilePhoto} 
-                  alt="Reynaldo Jr - AI Automation Specialist & Full-Stack Developer"
+                  alt="Rey Reyes Jr, AI Automation & Operations Manager"
                   className="w-full h-full object-cover object-top"
                 />
               </div>
