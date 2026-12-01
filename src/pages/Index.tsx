@@ -7,6 +7,7 @@ import SkillsSection from '@/components/SkillsSection';
 import ProjectsSection from '@/components/ProjectsSection';
 import { profile } from '@/data/resume';
 
+import InterviewChat from '@/components/InterviewChat';
 import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
 
@@ -33,6 +34,7 @@ const Index = () => {
           <SkillsSection />
           <ProjectsSection />
           
+          <InterviewChat />
           <ContactSection />
         </main>
         <Footer />
