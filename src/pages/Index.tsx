@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import Navbar from '@/components/Navbar';
+import ScrollChipBackground from '@/components/ScrollChipBackground';
 import HeroSection from '@/components/HeroSection';
 import ServicesSection from '@/components/ServicesSection';
 import ExperienceSection from '@/components/ExperienceSection';
@@ -25,7 +26,8 @@ const Index = () => {
         <link rel="canonical" href="https://reyesintegrations.com/" />
       </Helmet>
 
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen">
+        <ScrollChipBackground />
         <Navbar />
         <main>
           <HeroSection />
