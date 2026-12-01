@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -15,10 +15,20 @@ const navLinks = [
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  // Phones: while scrolling down, show the name + Get In Touch bar; scrolling up brings back the menu bar.
+  const [scrollingDown, setScrollingDown] = useState(false);
+  const lastY = useRef(0);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      const y = window.scrollY;
+      setIsScrolled(y > 50);
+      const dy = y - lastY.current;
+      if (Math.abs(dy) > 6) {
+        setScrollingDown(dy > 0 && y > 120);
+        lastY.current = y;
+      }
+      if (y <= 120) setScrollingDown(false);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
@@ -80,14 +90,48 @@ const Navbar = () => {
             </Button>
           </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2 text-foreground hover:text-primary transition-colors"
-            aria-label="Toggle menu"
-          >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          {/* Mobile bar: name + Get In Touch while scrolling down, menu button otherwise */}
+          <div className="md:hidden flex w-full items-center justify-between">
+            <AnimatePresence mode="wait" initial={false}>
+              {scrollingDown && !isMobileMenuOpen ? (
+                <motion.div
+                  key="compact"
+                  initial={{ opacity: 0, y: -8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.2 }}
+                  className="flex w-full items-center justify-between"
+                >
+                  <button
+                    onClick={() => scrollToSection('#home')}
+                    className="font-display text-lg font-bold text-foreground py-2"
+                  >
+                    Rey Reyes Jr
+                  </button>
+                  <Button
+                    onClick={() => scrollToSection('#contact')}
+                    size="sm"
+                    className="bg-primary text-primary-foreground hover:bg-primary/90 font-medium h-10 px-4"
+                  >
+                    Get In Touch
+                  </Button>
+                </motion.div>
+              ) : (
+                <motion.button
+                  key="menu"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 8 }}
+                  transition={{ duration: 0.2 }}
+                  onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                  className="p-2.5 -ml-2.5 text-foreground hover:text-primary transition-colors"
+                  aria-label="Toggle menu"
+                >
+                  {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                </motion.button>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
       </div>
 

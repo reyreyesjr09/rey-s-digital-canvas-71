@@ -111,6 +111,12 @@
   html {
     scroll-behavior: smooth;
   }
+
+  /* Never let decorative elements widen the page on phones */
+  html,
+  body {
+    overflow-x: clip;
+  }
 }
 
 @layer components {
