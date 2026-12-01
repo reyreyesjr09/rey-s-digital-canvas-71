@@ -15,7 +15,7 @@ const HeroSection = () => {
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center justify-center relative overflow-hidden mt-20 md:mt-0"
+      className="min-h-[100svh] flex items-center justify-center relative overflow-hidden mt-20 md:mt-0"
     >
       {/* Background gradient */}
       <div className="absolute inset-0 bg-gradient-to-br from-background via-navy-light/20 to-background" />
@@ -127,14 +127,14 @@ const HeroSection = () => {
                 href={profile.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3 rounded-full border border-border text-muted-foreground hover:text-primary hover:border-primary transition-all"
+                className="p-3.5 rounded-full border border-border text-muted-foreground hover:text-primary hover:border-primary transition-all"
                 aria-label="LinkedIn"
               >
                 <Linkedin size={20} />
               </a>
               <a
                 href="mailto:reyreyesjr09@gmail.com"
-                className="p-3 rounded-full border border-border text-muted-foreground hover:text-primary hover:border-primary transition-all"
+                className="p-3.5 rounded-full border border-border text-muted-foreground hover:text-primary hover:border-primary transition-all"
                 aria-label="Email"
               >
                 <Mail size={20} />
@@ -176,7 +176,7 @@ const HeroSection = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.2 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:block"
         >
           <motion.div
             animate={{ y: [0, 10, 0] }}

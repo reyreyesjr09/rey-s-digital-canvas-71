@@ -28,6 +28,16 @@ const InterviewChat = () => {
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
+  const [chatVisible, setChatVisible] = useState(false);
+
+  // Hide the floating button while the chat itself is on screen.
+  useEffect(() => {
+    const el = document.querySelector('#ask');
+    if (!el || !('IntersectionObserver' in window)) return;
+    const obs = new IntersectionObserver(([entry]) => setChatVisible(entry.isIntersecting), { threshold: 0.25 });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   useEffect(() => {
     const el = listRef.current;
@@ -113,7 +123,7 @@ const InterviewChat = () => {
               </div>
             </div>
 
-            <div ref={listRef} className="h-80 overflow-y-auto px-5 py-4 space-y-4" aria-live="polite">
+            <div ref={listRef} className="h-64 sm:h-80 overflow-y-auto px-5 py-4 space-y-4" aria-live="polite">
               {messages.map((m, i) => (
                 <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                   <div
@@ -137,14 +147,14 @@ const InterviewChat = () => {
             </div>
 
             {messages.length === 1 && (
-              <div className="px-5 pb-3 flex flex-wrap gap-2">
+              <div className="px-5 pb-3 flex gap-2 overflow-x-auto sm:flex-wrap sm:overflow-visible">
                 {SUGGESTIONS.map((s) => (
                   <button
                     key={s}
                     type="button"
                     onClick={() => send(s)}
                     disabled={loading}
-                    className="text-xs px-3 py-1.5 rounded-full border border-primary/30 text-primary hover:bg-primary/10 transition-colors disabled:opacity-50"
+                    className="text-xs sm:text-sm px-4 py-2.5 min-h-[44px] shrink-0 whitespace-nowrap rounded-full border border-primary/30 text-primary hover:bg-primary/10 transition-colors disabled:opacity-50"
                   >
                     {s}
                   </button>
@@ -184,15 +194,18 @@ const InterviewChat = () => {
         </div>
       </section>
 
-      <button
-        type="button"
-        onClick={scrollToChat}
-        aria-label="Ask Rey's AI assistant"
-        className="fixed bottom-6 right-6 z-40 flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-4 py-3 text-sm font-medium shadow-lg hover:bg-primary/90 transition-colors"
-      >
-        <MessageCircle className="w-4 h-4" />
-        Ask my AI
-      </button>
+      {!chatVisible && (
+        <button
+          type="button"
+          onClick={scrollToChat}
+          aria-label="Ask Rey's AI assistant"
+          style={{ bottom: 'calc(1.25rem + env(safe-area-inset-bottom))' }}
+          className="fixed right-4 sm:right-6 z-40 flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground h-12 w-12 sm:h-auto sm:w-auto sm:px-4 sm:py-3 text-sm font-medium shadow-lg hover:bg-primary/90 transition-colors"
+        >
+          <MessageCircle className="w-5 h-5 sm:w-4 sm:h-4" />
+          <span className="hidden sm:inline">Ask my AI</span>
+        </button>
+      )}
     </>
   );
 };
