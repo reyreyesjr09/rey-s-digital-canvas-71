@@ -2,45 +2,26 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Eye, Folder } from 'lucide-react';
 import ProjectGallery from './ProjectGallery';
+import { projects as projectData, type ProjectData } from '@/data/resume';
 import n8nAppointment1 from '@/assets/n8n-appointment-setter-1.jpg';
 import n8nAppointment2 from '@/assets/n8n-appointment-setter-2.png';
 import zapierAsana1 from '@/assets/zapier-asana-automation-1.png';
 import makeXeroAsana from '@/assets/make-xero-asana-automation.png';
 
-interface Project {
-  title: string;
-  description: string;
-  tags: string[];
+interface Project extends ProjectData {
   thumbnails: string[];
 }
 
-const projects: Project[] = [
-  {
-    title: 'n8n AI Appointment Setter Receptionist',
-    description: 'Automated AI receptionist that handles appointment booking, rescheduling, and cancellations 24/7—saving up to 80% on staffing costs while delivering seamless, instant customer service.',
-    tags: ['n8n', 'AI Automation', 'Appointment Booking'],
-    thumbnails: [
-      n8nAppointment1,
-      n8nAppointment2,
-    ],
-  },
-  {
-    title: 'Zapier Expert: 5 Advanced Asana CRM Automations',
-    description: 'Built 5 sophisticated Zapier automations integrating Asana with Google Drive and Gmail—automating lead folder creation, smart follow-ups, welcome emails, and recommendations to eliminate manual busywork and boost client response rates.',
-    tags: ['Zapier', 'Asana', 'Gmail', 'Google Drive'],
-    thumbnails: [
-      zapierAsana1,
-    ],
-  },
-  {
-    title: 'Make Automation: Sync Xero Transactions to Asana',
-    description: 'Seamless Make.com automation that syncs Xero transactions to Asana and exports to CSV in minutes—eliminating manual data entry, reducing errors, and giving your finance team real-time visibility across platforms.',
-    tags: ['Make.com', 'Xero', 'Asana', 'Google Sheets'],
-    thumbnails: [
-      makeXeroAsana,
-    ],
-  },
-];
+const thumbnailsById: Record<string, string[]> = {
+  'n8n-appointment-setter': [n8nAppointment1, n8nAppointment2],
+  'zapier-asana': [zapierAsana1],
+  'make-xero-asana': [makeXeroAsana],
+};
+
+const projects: Project[] = projectData.map((p) => ({
+  ...p,
+  thumbnails: thumbnailsById[p.id] ?? [],
+}));
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -110,7 +91,7 @@ const ProjectsSection = () => {
               Featured <span className="text-gradient">Projects</span>
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-              A selection of automation projects and web solutions I've built for clients.
+              A selection of AI and automation projects I've built.
             </p>
           </motion.div>
 
@@ -141,6 +122,7 @@ const ProjectsSection = () => {
                 />
 
                 {/* Thumbnails Grid */}
+                {project.thumbnails.length > 0 && (
                 <div className="relative p-4 pb-0">
                   <div className={`grid gap-2 ${
                     project.thumbnails.length === 1 
@@ -177,6 +159,7 @@ const ProjectsSection = () => {
                     ))}
                   </div>
                 </div>
+                )}
 
                 {/* Content */}
                 <div className="p-6 flex flex-col flex-grow">
@@ -211,6 +194,7 @@ const ProjectsSection = () => {
                   </div>
 
                   {/* View Screenshots Button */}
+                  {project.thumbnails.length > 0 && (
                   <motion.button
                     onClick={() => openGallery(project)}
                     className="w-full py-2.5 px-4 rounded-lg bg-primary/10 border border-primary/30
@@ -225,6 +209,7 @@ const ProjectsSection = () => {
                     <Eye size={16} />
                     View Screenshots
                   </motion.button>
+                  )}
                 </div>
               </motion.div>
             ))}
