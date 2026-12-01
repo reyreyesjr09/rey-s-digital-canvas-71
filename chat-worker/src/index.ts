@@ -101,11 +101,14 @@ export default {
     const messages = parseMessages(body.messages);
     if (!messages) return json({ error: 'bad_request' }, 400, origin);
 
+    // Defensive: strip any whitespace or quotes accidentally pasted around the secret.
+    const apiKey = (env.GEMINI_API_KEY || '').trim().replace(/^["']|["']$/g, '');
+
     const upstream = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
       {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: SYSTEM }] },
           contents: messages.map((m) => ({
@@ -137,6 +140,7 @@ export default {
           message: 'The assistant is unavailable right now. Please use the contact form.',
           upstream_status: upstream.status,
           upstream_reason: reason, // TEMPORARY diagnostic; remove once the chat works
+          key_shape: `${apiKey.slice(0, 4)}... length ${apiKey.length}`, // TEMPORARY: shape only, never the key
         },
         502,
         origin,
