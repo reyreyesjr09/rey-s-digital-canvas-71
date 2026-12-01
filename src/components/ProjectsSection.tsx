@@ -3,10 +3,10 @@ import { motion } from 'framer-motion';
 import { Eye, Folder } from 'lucide-react';
 import ProjectGallery from './ProjectGallery';
 import { projects as projectData, type ProjectData } from '@/data/resume';
-import n8nAppointment1 from '@/assets/n8n-appointment-setter-1.jpg';
-import n8nAppointment2 from '@/assets/n8n-appointment-setter-2.png';
-import zapierAsana1 from '@/assets/zapier-asana-automation-1.png';
-import makeXeroAsana from '@/assets/make-xero-asana-automation.png';
+import n8nAppointment1 from '@/assets/n8n-appointment-setter-1.webp';
+import n8nAppointment2 from '@/assets/n8n-appointment-setter-2.webp';
+import zapierAsana1 from '@/assets/zapier-asana-automation-1.webp';
+import makeXeroAsana from '@/assets/make-xero-asana-automation.webp';
 
 interface Project extends ProjectData {
   thumbnails: string[];

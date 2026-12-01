@@ -12,7 +12,7 @@ const Footer = () => {
           {/* Logo */}
           <button
             onClick={scrollToTop}
-            className="font-display text-xl font-bold text-foreground hover:text-primary transition-colors"
+            className="font-display text-xl font-bold text-foreground hover:text-primary transition-colors py-3"
           >
             Rey Reyes Jr
           </button>
@@ -28,14 +28,14 @@ const Footer = () => {
               href="https://www.linkedin.com/in/reynaldo-reyes-745a7a14a/"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 text-muted-foreground hover:text-primary transition-colors"
+              className="p-3 text-muted-foreground hover:text-primary transition-colors"
               aria-label="LinkedIn"
             >
               <Linkedin size={20} />
             </a>
             <a
               href="mailto:reyreyesjr09@gmail.com"
-              className="p-2 text-muted-foreground hover:text-primary transition-colors"
+              className="p-3 text-muted-foreground hover:text-primary transition-colors"
               aria-label="Email"
             >
               <Mail size={20} />
