@@ -101,9 +101,8 @@ export default {
     const messages = parseMessages(body.messages);
     if (!messages) return json({ error: 'bad_request' }, 400, origin);
 
-    // Defensive: strip any whitespace or quotes accidentally pasted around the secret.
-    const rawKey = env.GEMINI_API_KEY || '';
-    const apiKey = rawKey.match(/AIza[0-9A-Za-z_-]{30,}/)?.[0] ?? rawKey.trim().replace(/^["']|["']$/g, '');
+    // Defensive: strip any whitespace or quotes accidentally stored around the secret.
+    const apiKey = (env.GEMINI_API_KEY || '').trim().replace(/^["']|["']$/g, '');
 
     let upstream: Response;
     try {
@@ -124,16 +123,7 @@ export default {
     );
     } catch (err) {
       console.error('Gemini fetch threw', String(err));
-      return json(
-        {
-          error: 'upstream',
-          message: 'The assistant is unavailable right now. Please use the contact form.',
-          upstream_reason: `fetch threw: ${String(err).slice(0, 160)}`, // TEMPORARY diagnostic
-          key_shape: `${apiKey.slice(0, 4)}... length ${apiKey.length}, raw length ${rawKey.length}, lines ${rawKey.split('\n').length}`,
-        },
-        502,
-        origin,
-      );
+      return json({ error: 'upstream', message: 'The assistant is unavailable right now. Please use the contact form.' }, 502, origin);
     }
 
     if (upstream.status === 429) {
@@ -141,26 +131,8 @@ export default {
     }
     if (!upstream.ok) {
       // Log Google's error (never the key) so problems can be diagnosed with `wrangler tail`.
-      const errText = await upstream.text();
-      console.error('Gemini error', upstream.status, errText.slice(0, 400));
-      let reason = '';
-      try {
-        const e = JSON.parse(errText) as { error?: { status?: string; message?: string } };
-        reason = `${e.error?.status ?? ''}: ${(e.error?.message ?? '').slice(0, 140)}`;
-      } catch {
-        reason = `non-JSON (${upstream.headers.get('content-type') ?? 'no content-type'}): ${errText.replace(/\s+/g, ' ').slice(0, 220)}`;
-      }
-      return json(
-        {
-          error: 'upstream',
-          message: 'The assistant is unavailable right now. Please use the contact form.',
-          upstream_status: upstream.status,
-          upstream_reason: reason, // TEMPORARY diagnostic; remove once the chat works
-          key_shape: `${apiKey.slice(0, 4)}... length ${apiKey.length}`, // TEMPORARY: shape only, never the key
-        },
-        502,
-        origin,
-      );
+      console.error('Gemini error', upstream.status, (await upstream.text()).slice(0, 400));
+      return json({ error: 'upstream', message: 'The assistant is unavailable right now. Please use the contact form.' }, 502, origin);
     }
 
     const data = (await upstream.json()) as {
