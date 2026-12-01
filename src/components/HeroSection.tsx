@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowDown, Linkedin, Mail } from 'lucide-react';
+import { ArrowDown, Download, Linkedin, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import profilePhoto from '@/assets/profile-photo.png';
 import { profile } from '@/data/resume';
@@ -113,6 +113,17 @@ const HeroSection = () => {
                 className="border-primary text-primary hover:bg-primary/10 font-medium px-8"
               >
                 Contact Me
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="border-primary text-primary hover:bg-primary/10 font-medium px-8"
+              >
+                <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer">
+                  <Download className="w-4 h-4 mr-2" aria-hidden="true" />
+                  Download Resume
+                </a>
               </Button>
             </motion.div>
 
