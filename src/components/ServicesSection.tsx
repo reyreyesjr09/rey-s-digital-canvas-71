@@ -32,7 +32,7 @@ const itemVariants = {
 
 const ServicesSection = () => {
   return (
-    <section id="services" className="section-padding bg-navy-light/30 lg:bg-transparent">
+    <section id="services" className="section-padding">
       <div className="container-custom">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

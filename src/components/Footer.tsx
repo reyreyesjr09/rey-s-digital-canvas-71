@@ -6,7 +6,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="py-12 border-t border-border">
+    <footer className="pt-12 pb-28 sm:pb-12 border-t border-border">
       <div className="container-custom">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Logo */}

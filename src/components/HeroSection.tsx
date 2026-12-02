@@ -18,7 +18,7 @@ const HeroSection = () => {
       className="min-h-[100svh] flex items-center justify-center relative overflow-hidden mt-20 md:mt-0"
     >
       {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-background via-navy-light/20 to-background lg:opacity-30" />
+      <div className="absolute inset-0 bg-gradient-to-br from-background via-navy-light/20 to-background opacity-30" />
       
       {/* Animated background elements */}
       <div className="absolute inset-0 overflow-hidden">
