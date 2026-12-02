@@ -64,7 +64,7 @@ const ServicesSection = () => {
                 key={index}
                 variants={itemVariants}
                 whileHover={{ y: -8, transition: { duration: 0.3 } }}
-                className="group p-8 rounded-xl bg-card border border-border hover:border-primary/50 transition-all duration-300"
+                className="group p-8 rounded-xl glass hover:border-primary/50 transition-all duration-300"
                 style={{ boxShadow: 'var(--shadow-card)' }}
               >
                 <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">

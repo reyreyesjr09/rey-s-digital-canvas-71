@@ -44,7 +44,7 @@ const ExperienceSection = () => {
                 }`}
               />
 
-              <div className="p-6 rounded-xl bg-card border border-border hover:border-primary/30 transition-colors">
+              <div className="p-6 rounded-xl glass hover:border-primary/30 transition-colors">
                 <div className="flex items-center gap-2 mb-3">
                   <Briefcase className="w-5 h-5 text-primary" />
                   <span className="text-primary font-medium text-sm">{exp.company}</span>

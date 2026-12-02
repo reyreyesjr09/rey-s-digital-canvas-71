@@ -107,7 +107,7 @@ const ProjectsSection = () => {
                 key={index}
                 variants={itemVariants}
                 whileHover={{ y: -8, transition: { duration: 0.3 } }}
-                className="group relative rounded-xl bg-card border border-border 
+                className="group relative rounded-xl glass 
                   hover:border-primary/50 transition-all duration-300 flex flex-col overflow-hidden"
                 style={{ 
                   boxShadow: 'var(--shadow-card)',

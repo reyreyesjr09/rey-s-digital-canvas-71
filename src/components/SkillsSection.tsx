@@ -28,7 +28,7 @@ const SkillsSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.05 }}
-              className="p-6 rounded-xl bg-card border border-border hover:border-primary/40 transition-colors"
+              className="p-6 rounded-xl glass hover:border-primary/40 transition-colors"
             >
               <h3 className="font-display text-lg font-semibold text-foreground mb-4">
                 {group.title}

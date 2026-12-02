@@ -113,7 +113,7 @@ const ContactSection = () => {
             <div className="space-y-4">
               <a
                 href="mailto:reyreyesjr09@gmail.com"
-                className="flex items-center gap-4 p-4 rounded-lg bg-card border border-border hover:border-primary/50 transition-colors group"
+                className="flex items-center gap-4 p-4 rounded-lg glass hover:border-primary/50 transition-colors group"
               >
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                   <Mail className="w-5 h-5 text-primary" />
@@ -126,7 +126,7 @@ const ContactSection = () => {
 
               <a
                 href="tel:+639959678803"
-                className="flex items-center gap-4 p-4 rounded-lg bg-card border border-border hover:border-primary/50 transition-colors group"
+                className="flex items-center gap-4 p-4 rounded-lg glass hover:border-primary/50 transition-colors group"
               >
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                   <Phone className="w-5 h-5 text-primary" />
@@ -137,7 +137,7 @@ const ContactSection = () => {
                 </div>
               </a>
 
-              <div className="flex items-center gap-4 p-4 rounded-lg bg-card border border-border">
+              <div className="flex items-center gap-4 p-4 rounded-lg glass">
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
                   <MapPin className="w-5 h-5 text-primary" />
                 </div>
@@ -154,7 +154,7 @@ const ContactSection = () => {
                 href="https://www.linkedin.com/in/reynaldo-reyes-745a7a14a/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-12 h-12 rounded-lg bg-card border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-all"
+                className="w-12 h-12 rounded-lg glass flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-all"
                 aria-label="LinkedIn"
               >
                 <Linkedin size={20} />
@@ -163,7 +163,7 @@ const ContactSection = () => {
                 href="https://github.com/reyreyesjr09"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-12 h-12 rounded-lg bg-card border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-all"
+                className="w-12 h-12 rounded-lg glass flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-all"
                 aria-label="GitHub"
               >
                 <Github size={20} />
@@ -178,7 +178,7 @@ const ContactSection = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="p-8 rounded-xl bg-card border border-border"
+            className="p-8 rounded-xl glass"
             style={{ boxShadow: 'var(--shadow-card)' }}
           >
             <div className="space-y-6">
