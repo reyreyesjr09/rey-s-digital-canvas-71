@@ -18,7 +18,7 @@ const r = await import(pathToFileURL(tmp).href + '?t=' + Date.now());
 
 const lines = [];
 lines.push(`Name: ${r.profile.name}`);
-lines.push(`Current role: ${r.profile.role} at SyncRise AI (since May 2026).`);
+lines.push(`Most recent role: ${r.profile.role} at SyncRise AI, from May 2026. This is a past role; do not describe it as current.`);
 lines.push('Location: Manila, Philippines.');
 lines.push(`Contact: use the contact form on the page, or email ${r.profile.email}. LinkedIn: ${r.profile.linkedin}. GitHub: ${r.profile.github}.`);
 lines.push(`Summary: ${r.profile.heroParagraph}`);
@@ -29,7 +29,7 @@ for (const s of r.services) lines.push(`- ${s.title}: ${s.description}`);
 lines.push('');
 lines.push('EXPERIENCE');
 for (const e of r.experiences) {
-  lines.push(`${e.title}, ${e.company}, ${e.period}`);
+  lines.push(`${e.title}, ${e.company}, ${e.period.replace(/\s*[–-]\s*Present/i, ' onward (past role, no end date published)')}`);
   for (const b of e.responsibilities) lines.push(`- ${b}`);
 }
 lines.push('');
