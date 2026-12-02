@@ -1,23 +1,34 @@
 import { useEffect, useRef, useState } from 'react';
 
 // Scroll-linked background: the AI chip starts exploded at the top of the page and
-// assembles as the visitor scrolls down. Desktop only (min-width 1024px); it is fully
-// off on phones/tablets and for visitors who prefer reduced motion (no frames are loaded).
+// assembles as the visitor scrolls down. Runs on all screen sizes; phones (under 1024px)
+// load a lighter, centre-cropped frame set. Off for visitors who prefer reduced motion.
 const FRAME_COUNT = 30;
-const frameUrl = (i: number) => `/chip-frames/chip-${String(i).padStart(2, '0')}.webp`;
-const DESKTOP_QUERY = '(min-width: 1024px) and (prefers-reduced-motion: no-preference)';
+const MOBILE_MAX = 1023;
+const frameUrl = (i: number, mobile: boolean) =>
+  `/chip-frames/${mobile ? 'm/' : ''}chip-${String(i).padStart(2, '0')}.webp`;
+const MOTION_QUERY = '(prefers-reduced-motion: no-preference)';
 
 const ScrollChipBackground = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [enabled, setEnabled] = useState(false);
+  const [mobile, setMobile] = useState(false);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia(DESKTOP_QUERY);
-    const update = () => setEnabled(mq.matches);
+    const motion = window.matchMedia(MOTION_QUERY);
+    const small = window.matchMedia(`(max-width: ${MOBILE_MAX}px)`);
+    const update = () => {
+      setEnabled(motion.matches);
+      setMobile(small.matches);
+    };
     update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
+    motion.addEventListener('change', update);
+    small.addEventListener('change', update);
+    return () => {
+      motion.removeEventListener('change', update);
+      small.removeEventListener('change', update);
+    };
   }, []);
 
   useEffect(() => {
@@ -34,6 +45,8 @@ const ScrollChipBackground = () => {
     let drawn = -1;
     let raf = 0;
     let stopped = false;
+    let lastW = 0;
+    let lastH = 0;
 
     const scrollProgress = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -43,8 +56,11 @@ const ScrollChipBackground = () => {
     const drawFrame = (img: HTMLImageElement, alpha: number) => {
       const cw = canvas.width;
       const ch = canvas.height;
-      // "contain" fit, slightly inset so the chip never touches the edges
-      const scale = Math.min(cw / img.width, ch / img.height) * 0.95;
+      // Desktop: "contain", slightly inset. Phones: the frames are already centre-cropped,
+      // so fit them to the width and keep the chip a readable size in a tall screen.
+      const scale = mobile
+        ? Math.min(cw / img.width, (ch * 0.6) / img.height) * 0.98
+        : Math.min(cw / img.width, ch / img.height) * 0.95;
       const w = img.width * scale;
       const h = img.height * scale;
       ctx.globalAlpha = alpha;
@@ -67,9 +83,16 @@ const ScrollChipBackground = () => {
     };
 
     const resize = () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      // Phone browsers resize the viewport when the address bar shows or hides; ignore
+      // those small height changes so the canvas does not flicker while scrolling.
+      if (w === lastW && Math.abs(h - lastH) < 120) return;
+      lastW = w;
+      lastH = h;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(window.innerWidth * dpr);
-      canvas.height = Math.round(window.innerHeight * dpr);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
       draw(current);
     };
 
@@ -93,7 +116,7 @@ const ScrollChipBackground = () => {
           resolve();
         };
         img.onerror = () => resolve();
-        img.src = frameUrl(i);
+        img.src = frameUrl(i, mobile);
       });
 
     current = scrollProgress();
@@ -112,9 +135,13 @@ const ScrollChipBackground = () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', resize);
     };
-  }, [enabled]);
+  }, [enabled, mobile]);
 
   if (!enabled) return null;
+
+  const mask = mobile
+    ? 'radial-gradient(ellipse 70% 42% at 50% 50%, #000 55%, transparent 100%)'
+    : 'radial-gradient(ellipse 55% 60% at 50% 50%, #000 55%, transparent 100%)';
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10">
@@ -122,10 +149,10 @@ const ScrollChipBackground = () => {
         ref={canvasRef}
         className="h-full w-full transition-opacity duration-1000"
         style={{
-          opacity: visible ? 0.36 : 0,
+          opacity: visible ? (mobile ? 0.3 : 0.36) : 0,
           // Fade the frame edges into the page background so no rectangle is visible
-          WebkitMaskImage: 'radial-gradient(ellipse 55% 60% at 50% 50%, #000 55%, transparent 100%)',
-          maskImage: 'radial-gradient(ellipse 55% 60% at 50% 50%, #000 55%, transparent 100%)',
+          WebkitMaskImage: mask,
+          maskImage: mask,
         }}
       />
     </div>
