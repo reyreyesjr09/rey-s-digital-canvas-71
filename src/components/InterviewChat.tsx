@@ -120,7 +120,7 @@ const InterviewChat = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="max-w-3xl mx-auto rounded-xl bg-card border border-border overflow-hidden"
+            className="max-w-3xl mx-auto rounded-xl glass overflow-hidden"
             style={{ boxShadow: 'var(--shadow-card)' }}
           >
             <div className="flex items-center gap-3 px-5 py-4 border-b border-border">

@@ -125,6 +125,23 @@
     background-image: var(--gradient-accent);
   }
 
+  /* Frosted glass card: the chip background shows through, text stays bright and readable */
+  .glass {
+    background-color: hsl(219 44% 8% / 0.3);
+    -webkit-backdrop-filter: blur(8px) saturate(150%);
+    backdrop-filter: blur(8px) saturate(150%);
+    border: 1px solid hsl(0 0% 100% / 0.12);
+    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.08), 0 8px 32px hsl(219 44% 0% / 0.35);
+    /* brighter secondary text inside glass so small grey copy stays clear */
+    --muted-foreground: 214 28% 78%;
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass {
+      background-color: hsl(219 40% 10% / 0.92);
+    }
+  }
+
   .card-glow {
     box-shadow: var(--shadow-glow);
   }

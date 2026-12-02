@@ -78,7 +78,7 @@ const TestimonialsSection = () => {
               key={index}
               variants={itemVariants}
               whileHover={{ scale: 1.02, transition: { duration: 0.3 } }}
-              className="p-8 rounded-xl bg-card border border-border hover:border-primary/30 transition-all duration-300 relative"
+              className="p-8 rounded-xl glass hover:border-primary/30 transition-all duration-300 relative"
               style={{ boxShadow: 'var(--shadow-card)' }}
             >
               {/* Quote Icon */}
